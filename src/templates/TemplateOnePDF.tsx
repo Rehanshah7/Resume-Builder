@@ -174,10 +174,6 @@ export function TemplateOnePDF({ data }: PDFTemplateProps) {
                 <View style={styles.row}>
                   <Text style={styles.rowText}>
                     <Text style={{ fontWeight: "bold" }}>{proj.title}</Text>
-                    <Text style={{ fontStyle: "italic" }}>
-                      {" "}
-                      ({proj.companyProjectOrPersonal})
-                    </Text>
                     {proj.techStack && <Text> - {proj.techStack}</Text>}
                   </Text>
                   {proj.startDate && proj.endDate && (
@@ -205,7 +201,7 @@ export function TemplateOnePDF({ data }: PDFTemplateProps) {
               <View key={proj.id} style={{ marginBottom: 5 }}>
                 <View style={styles.row}>
                   <Text style={styles.rowText}>
-                    <Text style={{ fontWeight: "bold" }}>• {proj.title}</Text>
+                    <Text style={{ fontWeight: "bold" }}>{proj.title}</Text>
                     {proj.techStack && <Text> - {proj.techStack}</Text>}
                   </Text>
                   {proj.startDate && proj.endDate && (
@@ -265,31 +261,42 @@ export function TemplateOnePDF({ data }: PDFTemplateProps) {
         )}
 
         {/* Certificates */}
+        {/* Certificates */}
         {certificates.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Certificates</Text>
+
             {certificates.map((cert) => (
-              <View key={cert.id} style={{ marginBottom: 1 }}>
-                <Text style={styles.rowText}>
-                  <Text style={{ fontWeight: "bold" }}>{cert.title}</Text>
-                  {cert.issuer && ` — ${cert.issuer}`}
-                  {cert.year && ` (${cert.year})`}
-                </Text>
+              <View key={cert.id} style={{ marginBottom: 2 }}>
+                <View style={styles.row}>
+                  <Text style={styles.rowText}>
+                    <Text style={{ fontWeight: "bold" }}>{cert.title}</Text>
+                    {cert.issuer ? ` — ${cert.issuer}` : ""}
+                  </Text>
+
+                  {cert.year && <Text style={styles.rowText}>{cert.year}</Text>}
+                </View>
               </View>
             ))}
           </View>
         )}
 
         {/* Achievements */}
+        {/* Achievements */}
         {achievements.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Achievements</Text>
+
             {achievements.map((ach) => (
-              <View key={ach.id} style={{ marginBottom: 1 }}>
-                <Text style={styles.rowText}>
-                  <Text style={{ fontWeight: "bold" }}>{ach.title}</Text>
-                  {ach.year && ` (${ach.year})`}
-                </Text>
+              <View key={ach.id} style={{ marginBottom: 2 }}>
+                <View style={styles.row}>
+                  <Text style={styles.rowText}>
+                    <Text style={{ fontWeight: "bold" }}>{ach.title}</Text>
+                  </Text>
+
+                  {ach.year && <Text style={styles.rowText}>{ach.year}</Text>}
+                </View>
+
                 {ach.description && (
                   <Text style={styles.description}>{ach.description}</Text>
                 )}

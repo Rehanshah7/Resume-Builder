@@ -2,14 +2,14 @@ import { ResumeData } from "./resume";
 
 export const defaultResumeData: ResumeData = {
   personalInfo: {
-    fullName: "Rehan Shah",
+    fullName: "Rehan Jain",
     email: "rehanmshah07@gmail.com",
     phone: "8780489143",
     location: "Ahmedabad, Gujarat - 380061",
     linkedin: "https://www.linkedin.com/in/rehan-shah-2a5523282",
     github: "https://github.com/Rehanshah7",
     summary:
-      "Full Stack Engineer with hands-on experience building production-grade MERN and React Native systems. Specialized in secure authentication architectures (JWT, OAuth, RBAC), API performance optimization, and scalable dashboard systems. Published open-source NPM packages and contributed to enterprise applications across web and mobile platforms.",
+      "Full Stack Engineer with 1.5+ years of experience developing scalable web and mobile applications using MERN, NestJS, Next.js and React Native. Experienced in designing secure authentication systems (JWT, OAuth, RBAC), optimizing APIs, implementing offline-first architectures and building enterprise-grade dashboard solutions.",
   },
   educations: [
     {
@@ -19,20 +19,13 @@ export const defaultResumeData: ResumeData = {
       startYear: "2021",
       endYear: "2025",
     },
-    {
-      id: "2",
-      school: "St.Xavier High School, Loyola Hall",
-      degree: "Primary to Higher Secondary",
-      startYear: "2010",
-      endYear: "2021",
-    },
   ],
   experiences: [
     {
       id: "1",
       company: "Communication Crafts",
-      jobTitle: "Jr. Full Stack Developer",
-      description: `Intern to Jr. Full Stack Developer for delivering scalable web and mobile applications, optimizing performance with strong ownership.`,
+      jobTitle: "Junior Software Engineer",
+      description: ``,
       startDate: "Dec 2024",
       endDate: "Present",
     },
@@ -40,123 +33,114 @@ export const defaultResumeData: ResumeData = {
   projects: [
     {
       id: "1",
-      title: "Admin Panel and website Development",
+      title:
+        "AI-Driven Laboratory Animal Facility Management & Monitoring System (Module Based Architecture)",
       companyProjectOrPersonal: "Company Project",
       techStack:
-        "React.js, Node.js, Express.js, MySQL, Material-UI, Google Drive API, JWT",
-      description: `• Built full-stack admin dashboard with RBAC and JWT authentication
-• Engineered inventory management system with lot tracking and timezone validation
-• Integrated Google Drive API for secure document storage and retrieval, QR/barcode-based product lookup with server-side pagination for large datasets`,
-      // startDate: "2025 June",
-      // endDate: "2025 September",
+        "NestJS, Next.js, PostgreSQL, AWS S3, Docker, RBAC, Webhooks, Raspberry Pi, Arduino ESP, Stepper Motors",
+      description: `• Architected and developed a laboratory animal facility management platform supporting hierarchical management of facilities, rooms, racks and cages.
+• Designed and implemented a scalable RBAC system with fine-grained permission management and staff allocation workflows.
+• Integrated AWS S3 and webhook-driven workflows for secure image storage, notifications and operational synchronization.
+• Implemented hardware integration with Raspberry Pi, Arduino ESP and gantry systems enabling automated cage image capture and real-time monitoring.`,
+      // startDate: "2024",
+      // endDate: "2024",
     },
     {
       id: "2",
-      title: "Vessel Familiarisation System",
+      title: "Vessel Familiarisation System (MVC Architecture)",
       companyProjectOrPersonal: "Company Project",
       techStack:
-        "React 18, TypeScript, Material UI, TanStack Query, MUI X Data Grid & Charts",
-      description: `• Enhanced React 18 + TypeScript dashboard for maritime fleet compliance tracking
-• Optimized MUI Data Grid performance for large datasets with interactive charts and reporting modules`,
-      // startDate: "2025",
-      // endDate: "Present",
+        "React 18, TypeScript, Material UI, TanStack Query, MUI Data Grid & Charts",
+      description: `• Enhanced a marinetime compliance and vessel training platform with a structured dashboard for operational monitoring and reporting.
+• Optimized large dataset handling with efficient rendering and reducing page load time for high-performance usage.
+• Developed interactive users, categories, departments, assessments, companies, vessels, locations and report analytics modules to visualize operational and compliance data effectively.`,
+      // startDate: "2024",
+      // endDate: "2024",
     },
     {
       id: "3",
       title: "Mobile App (Monorepo Architecture)",
       companyProjectOrPersonal: "Company Project",
       techStack:
-        "React Native 0.81, Expo SDK 54, TypeScript, NativeWind, expo-router, Supertokens, TanStack Query, react-hook-form, Zod",
-      description: `• Developed secure authentication flows using Supertokens (login, verification, reset)
-• Built protected routing with role-based access and admin impersonation with expo-router
-• Created reusable cross-platform UI components using NativeWind
-• Implemented internationalization with persistent language support`,
-      // startDate: "2026",
-      // endDate: "Present",
+        "React Native, Expo SDK, TypeScript, WatermelonDB, NativeWind, Expo Router, Supertokens, TanStack Query, React Hook Form, Zod",
+      description: `• Implemented offline-first architecture using WatermelonDB with background synchronization.
+• Developed reusable component architecture accross the monorepo reducing feature development time.
+• Integrated SuperTokens authentication with role-based access and admin impersonation.
+• Improved application responsiveness through query caching and optimized state management with useTransition hook.`,
+      // startDate: "2024",
+      // endDate: "2024",
     },
     {
       id: "4",
-      title: "Spinning Game Dashboard (Internship)",
+      title: "Admin Panel and Website Development",
       companyProjectOrPersonal: "Company Project",
-      techStack: "TypeScript, Node.js, Express.js, MVC Architecture",
-      description: `• Developed backend services using TypeScript and MVC architecture
-• Implemented CRUD operations and business logic automation`,
-      // startDate: "2025 January",
-      // endDate: "2025 March",
+      techStack:
+        "React.js, Node.js, Express.js, MySQL, Material-UI, Google Drive API, JWT",
+      description: `• Developed an inventory management system of whey protiens GYM powder with structured workflows including tracking, validation, and lifecycle management of data.
+• Integrated document storage and retrieval system along with barcode/QR-based and lot-number tracking fast and efficient product identification.`,
+      // startDate: "2024",
+      // endDate: "2024",
     },
     {
       id: "5",
-      title: "Authentication Package (Published as NPM Package)",
-      companyProjectOrPersonal: "Personal Project",
+      title:
+        "Spinning Game for a Famous Gourmet Grocery Store (MVC Architecture)",
+      companyProjectOrPersonal: "Company Project",
       techStack:
-        "Node.js, TypeScript, OTP, OAuth (Google, GitHub, Microsoft, Okta), Nodemailer",
-      description: `• Designed and published reusable authentication NPM package supporting OTP and OAuth providers
-• Simplified plug-and-play authentication setup for Node.js applications`,
+        "TypeScript, Node.js, Nodemailer, Express.js, MVC Architecture",
+      description: `• Designed and implemented core game logic powering the spinning game mechanics, ensuring accurate outcomes and consistent rule execution.
+• Built backend services with a clean and structured MVC Architecture and RESTful APIs to manage game operations, results processing and CRUd operations for the users and the products.`,
       // startDate: "2024",
       // endDate: "2024",
     },
     {
       id: "6",
-      title: "BiteBox – Food Commerce Platform (College Project)",
-      companyProjectOrPersonal: "Personal Project",
+      title: "Open Source & Personal Projects",
+      companyProjectOrPersonal: "Company Project",
       techStack:
-        "React.js, Node.js, Express.js, MongoDB Atlas, JWT, Stripe API",
-      description: `• Built full-stack food commerce platform with reservations and online ordering
-• Integrated Stripe payment gateway, JWT-based authentication and email notifications
-• Designed responsive UI for seamless customer experience`,
-      // startDate: "2024",
-      // endDate: "2025",
-    },
-    {
-      id: "7",
-      title: "TourGuide React Component (Published as NPM Package)",
-      companyProjectOrPersonal: "Personal Project",
-      techStack: "React.js, TypeScript",
-      description: `• Developed customizable React onboarding component published as NPM package
-• Implemented dynamic step navigation and element highlighting with theme customization and optional voice narration support`,
+        "Node.js, TypeScript, React.js, Express.js, MongoDB Atlas, JWT, OAuth, Stripe API, Nodemailer, NPM Package Development",
+      description: `• Developed and published reusable NPM packages including an Authentication Package supporting OTP-based authentication and OAuth providers (Google, GitHub, Microsoft, Okta), and a customizable React TourGuide Component featuring dynamic step navigation, element highlighting, theme customization, and optional voice narration support.
+      • Built BiteBox, a full-stack food commerce platform using React.js, Node.js, Express.js and MongoDB Atlas, supporting online ordering, reservations, JWT-based authentication, Stripe payment integration and automated email notifications.`,
       // startDate: "2024",
       // endDate: "2024",
     },
   ],
   skills: [
-    { id: "1", skillName: "React.js / Next.js" },
-    { id: "2", skillName: "React Native" },
-    { id: "3", skillName: "TypeScript" },
-    { id: "4", skillName: "Node.js" },
-    { id: "5", skillName: "Express.js" },
-    { id: "6", skillName: "MySQL" },
-    { id: "7", skillName: "MongoDB" },
-    { id: "8", skillName: "Material-UI (MUI)" },
-    { id: "9", skillName: "NativeWind / Tailwind CSS" },
-    { id: "10", skillName: "Expo and expo-router " },
-    { id: "11", skillName: "react-hook-form / Zod" },
-    { id: "12", skillName: "JWT" },
-    { id: "13", skillName: "OAuth (Google, GitHub, Microsoft, Okta)" },
-    { id: "14", skillName: "MVC Architecture" },
-    { id: "15", skillName: "Solito" },
+    { id: "1", skillName: "Node.js / Express.js / Nest.js" },
+    { id: "2", skillName: "Docker / Kubernetes" },
+    { id: "3", skillName: "React.js / Next.js / Redux" },
+    { id: "4", skillName: "React Native / Solito" },
+    { id: "5", skillName: "TypeScript / JavaScript" },
+    { id: "6", skillName: "MySQL / PostgreSQL / MongoDB" },
+    { id: "7", skillName: "NativeWind / Tailwind CSS" },
+    { id: "8", skillName: "Expo / Expo SDK / EAS" },
+    { id: "9", skillName: "React-Hook-Form / Zod / TanStack Query" },
+    { id: "10", skillName: "JWT / OAuth / RBAC" },
+    { id: "11", skillName: "HTML / CSS" },
+    { id: "12", skillName: "Git / GitHub / Bitbucket / JIRA" },
   ],
   certificates: [
     {
       id: "1",
-      title: "MERN Stack Course Completion",
-      issuer: "Apna College",
-      year: "2023",
-    },
-    {
-      id: "2",
       title: "B.Tech Certificate",
       issuer: "Indus University",
       year: "2025",
+    },
+    {
+      id: "2",
+      title: "MERN Stack Course Completion",
+      issuer: "Apna College",
+      year: "2023",
     },
   ],
 
   achievements: [
     {
       id: "1",
-      title: "3 Spirited Efforts Cards & 1 WOW Card",
+      title: "Company Awards",
       description:
-        "Received recognition for consistency, ownership, accountability, and going beyond expectations at Communication Crafts.",
-      year: "2024-2025",
+        "• Received 4 organizational awards for ownership, technical excellence and successful delivery of critical client projects.",
+      year: "2025 – Present",
     },
   ],
 };

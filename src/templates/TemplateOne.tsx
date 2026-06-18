@@ -113,14 +113,8 @@ export default function TemplateOne({ data }: Props) {
               <div className="flex justify-between">
                 <div>
                   <span className="font-semibold">{proj.title}</span>
-                  <span className="italic text-[12px] ml-1">
-                    ({proj.companyProjectOrPersonal})
-                  </span>
                   {proj.techStack && (
-                    <span className="text-[12px] ml-1">
-                      {" "}
-                      - {proj.techStack}
-                    </span>
+                    <span className="text-[12px] ml-1">- {proj.techStack}</span>
                   )}
                 </div>
 
@@ -155,7 +149,7 @@ export default function TemplateOne({ data }: Props) {
             <div key={proj.id} className="mb-3">
               <div className="flex justify-between">
                 <div>
-                  <span className="font-semibold">• {proj.title}</span>
+                  <span className="font-semibold">{proj.title}</span>
                   {proj.techStack && (
                     <span className="italic text-[12px] ml-1">
                       {" "}
@@ -241,9 +235,13 @@ export default function TemplateOne({ data }: Props) {
             >
               <div>
                 <span className="font-semibold">{cert.title}</span>
-                {cert.issuer && ` — ${cert.issuer}`}
+                {cert.issuer && ` - ${cert.issuer}`}
               </div>
-              {cert.year && <span>{cert.year}</span>}
+              <div>
+                {cert.year && (
+                  <span className="text-gray-600">{cert.year}</span>
+                )}
+              </div>
             </div>
           ))}
         </section>
@@ -256,14 +254,18 @@ export default function TemplateOne({ data }: Props) {
           </h2>
 
           {achievements.map((ach) => (
-            <div key={ach.id} className="mb-2">
-              <div className="flex justify-between text-[12px]">
-                <span className="font-semibold">{ach.title}</span>
-                {ach.year && <span>{ach.year}</span>}
+            <div key={ach.id} className="mb-3">
+              <div className="flex justify-between">
+                <div>
+                  <span className="font-semibold">{ach.title}</span>
+                </div>
+                {ach.year && <span className="text-gray-600">{ach.year}</span>}
               </div>
 
               {ach.description && (
-                <p className="text-[12px] text-gray-700">{ach.description}</p>
+                <p className="text-[12px] text-gray-700 mt-1 whitespace-pre-line">
+                  {ach.description}
+                </p>
               )}
             </div>
           ))}

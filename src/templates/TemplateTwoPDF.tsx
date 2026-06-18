@@ -227,8 +227,7 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
               <View key={proj.id} style={{ marginBottom: 10 }}>
                 <View style={styles.row}>
                   <Text>
-                    <Text style={styles.jobTitle}>{proj.title}</Text> (
-                    {proj.companyProjectOrPersonal})
+                    <Text style={styles.jobTitle}>{proj.title}</Text>
                     {proj.techStack && ` - ${proj.techStack}`}
                   </Text>
 

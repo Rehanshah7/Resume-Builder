@@ -119,9 +119,6 @@ export default function TemplateTwo({ data }: Props) {
               <div className="flex justify-between">
                 <div>
                   <span className="font-semibold">{proj.title}</span>
-                  <span className="italic text-[12px] ml-1">
-                    ({proj.companyProjectOrPersonal})
-                  </span>
                   {proj.techStack && (
                     <span className="text-[12px] ml-1">
                       {" "}
