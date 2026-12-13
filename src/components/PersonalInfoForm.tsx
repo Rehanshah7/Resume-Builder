@@ -52,6 +52,27 @@ export default function PersonalInfoForm() {
         {...register("location")}
       />
 
+      <input
+        className="w-full border rounded p-2"
+        placeholder="LinkedIn URL"
+        type="url"
+        {...register("linkedin")}
+      />
+
+      <input
+        className="w-full border rounded p-2"
+        placeholder="GitHub URL"
+        type="url"
+        {...register("github")}
+      />
+
+      <input
+        className="w-full border rounded p-2"
+        placeholder="Portfolio URL"
+        type="url"
+        {...register("portfolio")}
+      />
+
       <textarea
         className="w-full border rounded p-2"
         placeholder="Professional Summary"

@@ -3,6 +3,9 @@ export type personalInfo = {
   email: string;
   phone: string;
   location: string;
+  linkedin?: string;
+  github?: string;
+  portfolio?: string;
   summary: string;
 };
 
@@ -27,6 +30,7 @@ export type experience = {
 export type project = {
   id: string;
   title: string;
+  companyProjectOrPersonal?: string;
   startDate?: string;
   endDate?: string;
   techStack: string;
@@ -36,7 +40,7 @@ export type project = {
 export type skill = {
   id: string;
   skillName: string;
-  level: string;
+  level?: string;
 };
 
 export type certificate = {

@@ -2,6 +2,11 @@
 
 import { Props } from "@/types/props";
 
+const normalizeUrl = (url: string) =>
+  url.startsWith("http://") || url.startsWith("https://")
+    ? url
+    : `https://${url}`;
+
 export default function TemplateTwo({ data }: Props) {
   const {
     personalInfo,
@@ -14,18 +19,80 @@ export default function TemplateTwo({ data }: Props) {
   } = data;
 
   return (
-    <div className="max-w-[850px] mx-auto bg-white px-6 py-5 border-l-[4px] border-black text-black text-[13px] leading-[1.35]">
+    <div className="resume-sheet max-w-[850px] mx-auto bg-white px-6 py-5 border-l-[4px] border-black print:border-l-0 text-black text-[13px] leading-[1.35] font-sans">
       {/* Header */}
       <header className="mb-3">
-        <div className="flex items-baseline justify-between">
-          <h1 className="text-[22px] font-bold uppercase tracking-tight">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h1 className="text-[22px] font-bold uppercase tracking-tight whitespace-nowrap">
             {personalInfo.fullName}
           </h1>
 
-          <span className="text-gray-700 font-normal">
-            {personalInfo.email} • {personalInfo.phone} •{" "}
-            {personalInfo.location}
-          </span>
+          <div className="text-gray-700 font-normal text-right flex flex-wrap items-center justify-end gap-x-1.5">
+            {personalInfo.email && (
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="underline hover:text-black"
+              >
+                {personalInfo.email}
+              </a>
+            )}
+            {personalInfo.linkedin && (
+              <>
+                <span>•</span>
+                <a
+                  href={normalizeUrl(personalInfo.linkedin)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-black"
+                >
+                  LinkedIn
+                </a>
+              </>
+            )}
+            {personalInfo.github && (
+              <>
+                <span>•</span>
+                <a
+                  href={normalizeUrl(personalInfo.github)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-black"
+                >
+                  GitHub
+                </a>
+              </>
+            )}
+            {personalInfo.portfolio && (
+              <>
+                <span>•</span>
+                <a
+                  href={normalizeUrl(personalInfo.portfolio)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-black"
+                >
+                  Portfolio
+                </a>
+              </>
+            )}
+            {personalInfo.phone && (
+              <>
+                <span>•</span>
+                <a
+                  href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
+                  className="underline hover:text-black"
+                >
+                  {personalInfo.phone}
+                </a>
+              </>
+            )}
+            {personalInfo.location && (
+              <>
+                <span>•</span>
+                <span>{personalInfo.location}</span>
+              </>
+            )}
+          </div>
         </div>
       </header>
 
@@ -35,42 +102,6 @@ export default function TemplateTwo({ data }: Props) {
           <p className="text-gray-800 whitespace-pre-line break-words">
             {personalInfo.summary}
           </p>
-        </section>
-      )}
-
-      {/* Education */}
-      {educations?.length > 0 && (
-        <section>
-          <h2 className="text-[13px] font-bold uppercase mb-1">Education</h2>
-
-          <div className="space-y-2">
-            {educations.map((edu) => (
-              <div key={edu.id} className="space-y-0.5">
-                {/* Top row: Degree + School + Dates */}
-                <div className="flex justify-between gap-3">
-                  <div className="flex-1 min-w-0">
-                    <span className="font-medium break-words">
-                      {edu.degree}
-                    </span>
-                    <span className="text-gray-800 ml-1 break-words">
-                      {edu.school}
-                    </span>
-                  </div>
-
-                  <span className="text-right text-gray-600 whitespace-nowrap">
-                    {edu.startYear}–{edu.endYear}
-                  </span>
-                </div>
-
-                {/* Description on its own line */}
-                {edu.description && (
-                  <p className="text-gray-700 text-[12px] whitespace-pre-line break-words">
-                    {edu.description}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
         </section>
       )}
 
@@ -85,7 +116,7 @@ export default function TemplateTwo({ data }: Props) {
                 {/* Top row: Job Title + Company + Dates */}
                 <div className="flex justify-between gap-3">
                   <div className="flex-1 min-w-0">
-                    <span className="font-medium break-words">
+                    <span className="font-bold break-words">
                       {exp.jobTitle}
                     </span>
                     <span className="text-gray-800 ml-1 break-words">
@@ -121,7 +152,7 @@ export default function TemplateTwo({ data }: Props) {
                 {/* Top row: Title + Tech Stack + Dates */}
                 <div className="flex justify-between gap-3">
                   <div className="flex-1 min-w-0">
-                    <span className="font-medium break-words">
+                    <span className="font-bold break-words">
                       {proj.title}
                     </span>
                     {proj.techStack && (
@@ -131,9 +162,11 @@ export default function TemplateTwo({ data }: Props) {
                     )}
                   </div>
 
-                  <span className="text-right text-gray-600 whitespace-nowrap">
-                    {proj.startDate}–{proj.endDate}
-                  </span>
+                  {proj.startDate && proj.endDate && (
+                    <span className="text-right text-gray-600 whitespace-nowrap">
+                      {proj.startDate}–{proj.endDate}
+                    </span>
+                  )}
                 </div>
 
                 {/* Description on its own line */}
@@ -153,14 +186,65 @@ export default function TemplateTwo({ data }: Props) {
         <section className="mt-3">
           <h2 className="text-[13px] font-bold uppercase mb-1">Skills</h2>
 
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-[12px]">
+          <ul
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+              columnGap: "16px",
+              rowGap: "4px",
+            }}
+            className="text-[12px] list-none p-0 m-0"
+          >
             {skills.map((skill) => (
-              <span key={skill.id} className="text-gray-800 break-words">
-                <span className="font-medium">{skill.skillName}</span>
-                {skill.level && (
-                  <span className="text-gray-600">{` — ${skill.level}`}</span>
+              <li
+                key={skill.id}
+                style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}
+                className="text-gray-800 min-w-0 break-words"
+              >
+                <span aria-hidden="true">•</span>
+                <span className="min-w-0">
+                  <span className="font-medium">{skill.skillName}</span>
+                  {skill.level && (
+                    <span className="text-gray-600">{` — ${skill.level}`}</span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Education */}
+      {educations?.length > 0 && (
+        <section className="mt-3">
+          <h2 className="text-[13px] font-bold uppercase mb-1">Education</h2>
+
+          <div className="space-y-2">
+            {educations.map((edu) => (
+              <div key={edu.id} className="space-y-0.5">
+                {/* Top row: Degree + School + Dates */}
+                <div className="flex justify-between gap-3">
+                  <div className="flex-1 min-w-0">
+                    <span className="font-bold break-words">
+                      {edu.degree}
+                    </span>
+                    <span className="text-gray-800 ml-1 break-words">
+                      {edu.school}
+                    </span>
+                  </div>
+
+                  <span className="text-right text-gray-600 whitespace-nowrap">
+                    {edu.startYear}–{edu.endYear}
+                  </span>
+                </div>
+
+                {/* Description on its own line */}
+                {edu.description && (
+                  <p className="text-gray-700 text-[12px] whitespace-pre-line break-words">
+                    {edu.description}
+                  </p>
                 )}
-              </span>
+              </div>
             ))}
           </div>
         </section>
@@ -209,7 +293,7 @@ export default function TemplateTwo({ data }: Props) {
             {achievements.map((ach) => (
               <div key={ach.id} className="space-y-0.5">
                 <div className="flex justify-between gap-3">
-                  <span className="font-medium break-words">
+                  <span className="font-bold break-words">
                     {ach.title}
                   </span>
                   {ach.year && (

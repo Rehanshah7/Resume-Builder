@@ -1,0 +1,12 @@
+
+> resume-builder@0.1.0 dev
+> next dev
+
+⚠ Port 3000 is in use by an unknown process, using available port 3001 instead.
+▲ Next.js 16.1.1 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://10.78.227.230:3001
+
+✓ Starting...
+⨯ Unable to acquire lock at C:\Users\rehan\OneDrive\Desktop\CODING\resume-builder\.next\dev\lock, is another instance of next dev running?
+  Suggestion: If you intended to restart next dev, terminate the other process, and then try again.
