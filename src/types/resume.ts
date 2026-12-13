@@ -30,8 +30,9 @@ export type experience = {
 export type project = {
   id: string;
   title: string;
-  companyProjectOrPersonal?: string;
+  companyProjectOrPersonal?: "Company Project" | "Personal Project";
   startDate?: string;
+  link?: string;
   endDate?: string;
   techStack: string;
   description: string;

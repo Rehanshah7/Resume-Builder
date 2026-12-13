@@ -116,7 +116,8 @@ export const defaultResumeData: ResumeData = {
       techStack:
         "Node.js, TypeScript, React.js, Express.js, MongoDB Atlas, JWT, OAuth, Stripe API, Nodemailer, NPM Package Development",
       description: `• Problem Solved: Reduced repetitive auth/onboarding boilerplate for React/Node teams via reusable NPM packages, and streamlined restaurant ordering and table bookings in one platform.
-• Developed and published reusable NPM packages including an Authentication Package supporting OTP-based authentication and OAuth providers (Google, GitHub, Microsoft, Okta), and a customizable React TourGuide Component featuring dynamic step navigation, element highlighting, theme customization, and optional voice narration support.`,
+• Developed and published reusable NPM packages including an Authentication Package supporting OTP-based authentication and OAuth providers (Google, GitHub, Microsoft, Okta), and a customizable React TourGuide Component featuring dynamic step navigation, element highlighting, theme customization, and optional voice narration support.
+• Built BiteBox, a full-stack food commerce platform using React.js, Node.js, Express.js and MongoDB Atlas, supporting online ordering, reservations, JWT-based authentication, Stripe payment integration and automated email notifications.`,
       // startDate: "2024",
       // endDate: "2024",
     },
@@ -152,7 +153,10 @@ export const defaultResumeData: ResumeData = {
   { id: "17", skillName: "Docker / Kubernetes" },
 
   // Tools & Other Technologies
-  { id: "18", skillName: "Git / GitHub / Bitbucket / JIRA" },
+    { id: "18", skillName: "Git / GitHub / Bitbucket" },
+    { id: "19", skillName: "JIRA Task Management" },
+    { id: "20", skillName: "Redux / State Management"   },
+  { id: "21", skillName: "UI Development / Validation " },
   ],
   certificates: [],
 

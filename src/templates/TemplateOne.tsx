@@ -18,8 +18,6 @@ export default function TemplateOne({ data }: Props) {
     achievements,
   } = data;
 
-  console.log("experiences", experiences);
-
   return (
     <div className="resume-sheet max-w-[850px] mx-auto bg-white px-6 py-5 text-[13px] leading-[1.35] text-black font-sans">
       {/* Header */}
@@ -33,7 +31,7 @@ export default function TemplateOne({ data }: Props) {
             {personalInfo.email && (
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="underline hover:text-black"
+                className="no-underline hover:text-black"
               >
                 {personalInfo.email}
               </a>
@@ -45,7 +43,7 @@ export default function TemplateOne({ data }: Props) {
                   href={normalizeUrl(personalInfo.linkedin)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-black"
+                  className="no-underline hover:text-black"
                 >
                   LinkedIn
                 </a>
@@ -58,7 +56,7 @@ export default function TemplateOne({ data }: Props) {
                   href={normalizeUrl(personalInfo.github)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-black"
+                  className="no-underline hover:text-black"
                 >
                   GitHub
                 </a>
@@ -71,7 +69,7 @@ export default function TemplateOne({ data }: Props) {
                   href={normalizeUrl(personalInfo.portfolio)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-black"
+                  className="no-underline hover:text-black"
                 >
                   Portfolio
                 </a>
@@ -82,7 +80,7 @@ export default function TemplateOne({ data }: Props) {
                 <span>•</span>
                 <a
                   href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
-                  className="underline hover:text-black"
+                  className="no-underline hover:text-black"
                 >
                   {personalInfo.phone}
                 </a>
@@ -120,7 +118,6 @@ export default function TemplateOne({ data }: Props) {
           <div className="space-y-2">
             {experiences.map((exp) => (
               <div key={exp.id} className="space-y-0.5">
-                {/* Top row: Job Title + Company + Dates */}
                 <div className="flex justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <span className="font-bold break-words">
@@ -136,7 +133,6 @@ export default function TemplateOne({ data }: Props) {
                   </span>
                 </div>
 
-                {/* Description on its own line */}
                 {exp.description && (
                   <p className="text-gray-700 text-[12px] whitespace-pre-line break-words">
                     {exp.description}
@@ -159,7 +155,6 @@ export default function TemplateOne({ data }: Props) {
           <div className="space-y-2">
             {projects.map((proj) => (
               <div key={proj.id} className="space-y-0.5">
-                {/* Top row: Title + Tech Stack + Dates */}
                 <div className="flex justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <span className="font-bold break-words">
@@ -172,12 +167,13 @@ export default function TemplateOne({ data }: Props) {
                     )}
                   </div>
 
-                  {proj.startDate && proj.endDate && <span className="text-right text-gray-600 whitespace-nowrap">
-                    {proj.startDate}–{proj.endDate}
-                  </span>}
+                  {proj.startDate && proj.endDate && (
+                    <span className="text-right text-gray-600 whitespace-nowrap">
+                      {proj.startDate}–{proj.endDate}
+                    </span>
+                  )}
                 </div>
 
-                {/* Description on its own line */}
                 {proj.description && (
                   <p className="text-gray-700 text-[12px] whitespace-pre-line break-words">
                     {proj.description}
@@ -234,7 +230,6 @@ export default function TemplateOne({ data }: Props) {
           <div className="space-y-2">
             {educations.map((edu) => (
               <div key={edu.id} className="space-y-0.5">
-                {/* Top row: Degree + School + Dates */}
                 <div className="flex justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <span className="font-bold break-words">
@@ -250,7 +245,6 @@ export default function TemplateOne({ data }: Props) {
                   </span>
                 </div>
 
-                {/* Description on its own line */}
                 {edu.description && (
                   <p className="text-gray-700 text-[12px] whitespace-pre-line break-words">
                     {edu.description}
@@ -297,7 +291,7 @@ export default function TemplateOne({ data }: Props) {
 
       {/* Achievements */}
       {achievements.length > 0 && (
-        <section className="mb-3">
+        <section className="mb-0">
           <h2 className="text-[13px] font-bold uppercase mb-[2px]">
             Achievements
           </h2>
