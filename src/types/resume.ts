@@ -33,6 +33,8 @@ export type project = {
   companyProjectOrPersonal?: "Company Project" | "Personal Project";
   startDate?: string;
   link?: string;
+  liveUrl?: string;
+  githubUrl?: string;
   endDate?: string;
   techStack: string;
   description: string;

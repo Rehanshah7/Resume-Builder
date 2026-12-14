@@ -38,7 +38,7 @@ export default function ResumeBuilderLayout() {
         </div>
       </div>
 
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 print:block">
         {/* Left: Form Section */}
         <div className="border-r p-6 print:hidden">
           <h2 className="text-xl font-semibold mb-4"> Personal Information</h2>
@@ -96,7 +96,7 @@ export default function ResumeBuilderLayout() {
         </div>
 
         {/* Right: Preview Section */}
-        <div className="p-6 bg-gray-100 overflow-auto print:p-0 print:bg-white print:overflow-visible print:col-span-2">
+        <div className="p-6 bg-gray-100 overflow-auto print:p-0 print:bg-white print:overflow-visible">
           <h2 className="text-xl text-gray-400 font-semibold mb-4 print:hidden">
             Live Preview
           </h2>

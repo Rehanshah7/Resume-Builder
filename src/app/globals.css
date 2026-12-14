@@ -28,21 +28,28 @@ body {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 5.5mm;
+    margin: 0;
   }
 
+  html,
   body {
-    background: #ffffff;
-    color: #000000;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   .resume-sheet {
     max-width: 100% !important;
-    padding: 0 !important;
-    font-size: 11px !important;
-    line-height: 1.28 !important;
+    width: 100% !important;
+    padding: 5.5mm 7mm !important;
+    margin: 0 !important;
+    font-size: 10pt !important;
+    line-height: 1.24 !important;
   }
 
   .resume-sheet header {
@@ -50,12 +57,12 @@ body {
   }
 
   .resume-sheet h1 {
-    font-size: 18.5px !important;
+    font-size: 18px !important;
   }
 
   .resume-sheet section {
     margin-top: 0 !important;
-    margin-bottom: 6px !important;
+    margin-bottom: 5px !important;
   }
 
   .resume-sheet section:last-child {
@@ -63,7 +70,7 @@ body {
   }
 
   .resume-sheet h2 {
-    font-size: 11.5px !important;
+    font-size: 10.5pt !important;
     margin-bottom: 2px !important;
   }
 
@@ -71,8 +78,8 @@ body {
   .resume-sheet li,
   .resume-sheet span,
   .resume-sheet a {
-    font-size: 10.6px !important;
-    line-height: 1.27 !important;
+    font-size: 9.8pt !important;
+    line-height: 1.22 !important;
   }
 
   .resume-sheet .space-y-2 > * + * {

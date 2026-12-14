@@ -157,6 +157,26 @@ export default function TemplateTwo({ data }: Props) {
                         ({proj.techStack})
                       </span>
                     )}
+                    {(proj.liveUrl || proj.link) && (
+                      <a
+                        href={normalizeUrl((proj.liveUrl || proj.link)!)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-1.5 text-[11px] text-gray-700 underline hover:text-black whitespace-nowrap"
+                      >
+                        [Live Demo]
+                      </a>
+                    )}
+                    {proj.githubUrl && (
+                      <a
+                        href={normalizeUrl(proj.githubUrl)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-1.5 text-[11px] text-gray-700 underline hover:text-black whitespace-nowrap"
+                      >
+                        [GitHub]
+                      </a>
+                    )}
                   </div>
 
                   {proj.startDate && proj.endDate && (
@@ -182,30 +202,41 @@ export default function TemplateTwo({ data }: Props) {
         <section className="mt-3">
           <h2 className="text-[13px] font-bold uppercase mb-1">Skills</h2>
 
-          <ul
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-              columnGap: "16px",
-              rowGap: "4px",
-            }}
-            className="text-[12px] list-none p-0 m-0"
-          >
-            {skills.map((skill) => (
-              <li
-                key={skill.id}
-                style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}
-                className="text-gray-800 min-w-0 break-words"
-              >
-                <span aria-hidden="true">•</span>
-                <span className="min-w-0">
-                  <span className="font-medium">{skill.skillName}</span>
+          <ul className="text-[12px] list-none p-0 m-0 space-y-1">
+            {skills.map((skill) => {
+              const colonIndex = skill.skillName.indexOf(":");
+              const hasCategory = colonIndex > 0;
+              const category = hasCategory
+                ? skill.skillName.slice(0, colonIndex + 1)
+                : "";
+              const items = hasCategory
+                ? skill.skillName.slice(colonIndex + 1)
+                : skill.skillName;
+
+              return (
+                <li
+                  key={skill.id}
+                  className="text-gray-800 min-w-0 break-words leading-[1.35]"
+                >
+                  {hasCategory ? (
+                    <>
+                      <span className="font-bold text-black">{category}</span>
+                      <span>{items}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span aria-hidden="true" className="mr-1.5">
+                        •
+                      </span>
+                      <span className="font-medium">{skill.skillName}</span>
+                    </>
+                  )}
                   {skill.level && (
                     <span className="text-gray-600">{` — ${skill.level}`}</span>
                   )}
-                </span>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

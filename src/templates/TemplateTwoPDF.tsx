@@ -131,6 +131,11 @@ interface PDFTemplateProps {
   data: ResumeData;
 }
 
+const normalizeUrl = (url: string) =>
+  url.startsWith("http://") || url.startsWith("https://")
+    ? url
+    : `https://${url}`;
+
 export function TemplateTwoPDF({ data }: PDFTemplateProps) {
   const {
     personalInfo,
@@ -141,14 +146,6 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
     certificates,
     achievements,
   } = data;
-
-  const companyProjects = projects.filter(
-    (p) => p.companyProjectOrPersonal === "Company Project",
-  );
-
-  const personalProjects = projects.filter(
-    (p) => p.companyProjectOrPersonal === "Personal Project",
-  );
 
   return (
     <Document>
@@ -166,7 +163,10 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
               {personalInfo.linkedin && (
                 <>
                   {" • "}
-                  <Link src={personalInfo.linkedin} style={styles.link}>
+                  <Link
+                    src={normalizeUrl(personalInfo.linkedin)}
+                    style={styles.link}
+                  >
                     LinkedIn
                   </Link>
                 </>
@@ -175,19 +175,40 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
               {personalInfo.github && (
                 <>
                   {" • "}
-                  <Link src={personalInfo.github} style={styles.link}>
-                    Github
+                  <Link
+                    src={normalizeUrl(personalInfo.github)}
+                    style={styles.link}
+                  >
+                    GitHub
                   </Link>
                 </>
               )}
 
-              {" • "}
-              <Link src={`tel:${personalInfo.phone}`} style={styles.link}>
-                {personalInfo.phone}
-              </Link>
+              {personalInfo.portfolio && (
+                <>
+                  {" • "}
+                  <Link
+                    src={normalizeUrl(personalInfo.portfolio)}
+                    style={styles.link}
+                  >
+                    Portfolio
+                  </Link>
+                </>
+              )}
 
-              {" • "}
-              {personalInfo.location}
+              {personalInfo.phone && (
+                <>
+                  {" • "}
+                  <Link
+                    src={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
+                    style={styles.link}
+                  >
+                    {personalInfo.phone}
+                  </Link>
+                </>
+              )}
+
+              {personalInfo.location && ` • ${personalInfo.location}`}
             </Text>
           </View>
         </View>
@@ -205,58 +226,64 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
           <View style={styles.section}>
             <SectionTitle title="Experience" />
 
-            {experiences.map((exp) => (
-              <View key={exp.id} style={{ marginBottom: 10 }}>
-                <View style={styles.row}>
-                  <Text>
-                    <Text style={styles.jobTitle}>{exp.jobTitle}</Text> -{" "}
-                    {exp.company}
-                  </Text>
-                  <Text style={styles.dateText}>
-                    {exp.startDate} – {exp.endDate || "Present"}
-                  </Text>
-                </View>
-
-                {exp.description && (
-                  <Text style={styles.description}>{exp.description}</Text>
-                )}
-              </View>
-            ))}
-
-            {companyProjects.map((proj) => (
-              <View key={proj.id} style={{ marginBottom: 10 }}>
-                <View style={styles.row}>
-                  <Text>
-                    <Text style={styles.jobTitle}>{proj.title}</Text>
-                    {proj.techStack && ` - ${proj.techStack}`}
-                  </Text>
-
-                  {proj.startDate && proj.endDate && (
-                    <Text style={styles.dateText}>
-                      {proj.startDate} – {proj.endDate}
+            {experiences.map((exp) => {
+              const companyText = exp.company.startsWith("- ")
+                ? exp.company.slice(2)
+                : exp.company;
+              return (
+                <View key={exp.id} style={{ marginBottom: 6 }}>
+                  <View style={styles.row}>
+                    <Text>
+                      <Text style={styles.jobTitle}>{exp.jobTitle}</Text>
+                      {companyText ? ` - ${companyText}` : ""}
                     </Text>
+                    <Text style={styles.dateText}>
+                      {exp.startDate} – {exp.endDate || "Present"}
+                    </Text>
+                  </View>
+
+                  {exp.description && (
+                    <Text style={styles.description}>{exp.description}</Text>
                   )}
                 </View>
-
-                {proj.description && (
-                  <Text style={styles.description}>{proj.description}</Text>
-                )}
-              </View>
-            ))}
+              );
+            })}
           </View>
         )}
 
         {/* ================= PROJECTS ================= */}
-        {personalProjects.length > 0 && (
+        {projects.length > 0 && (
           <View style={styles.section}>
             <SectionTitle title="Projects" />
 
-            {personalProjects.map((proj) => (
-              <View key={proj.id} style={{ marginBottom: 10 }}>
+            {projects.map((proj) => (
+              <View key={proj.id} style={{ marginBottom: 6 }}>
                 <View style={styles.row}>
                   <Text>
-                    <Text style={styles.jobTitle}>• {proj.title}</Text>
-                    {proj.techStack && ` - ${proj.techStack}`}
+                    <Text style={styles.jobTitle}>{proj.title}</Text>
+                    {proj.techStack && ` (${proj.techStack})`}
+                    {(proj.liveUrl || proj.link) && (
+                      <>
+                        {" "}
+                        <Link
+                          src={normalizeUrl((proj.liveUrl || proj.link)!)}
+                          style={styles.link}
+                        >
+                          [Live Demo]
+                        </Link>
+                      </>
+                    )}
+                    {proj.githubUrl && (
+                      <>
+                        {" "}
+                        <Link
+                          src={normalizeUrl(proj.githubUrl)}
+                          style={styles.link}
+                        >
+                          [GitHub]
+                        </Link>
+                      </>
+                    )}
                   </Text>
 
                   {proj.startDate && proj.endDate && (
@@ -279,12 +306,35 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
           <View style={styles.section}>
             <SectionTitle title="Skills" />
 
-            <View style={styles.skillGrid}>
-              {skills.map((skill) => (
-                <Text key={skill.id} style={styles.skillItem}>
-                  • {skill.skillName}
-                </Text>
-              ))}
+            <View>
+              {skills.map((skill) => {
+                const colonIndex = skill.skillName.indexOf(":");
+                const hasCategory = colonIndex > 0;
+                const category = hasCategory
+                  ? skill.skillName.slice(0, colonIndex + 1)
+                  : "";
+                const items = hasCategory
+                  ? skill.skillName.slice(colonIndex + 1)
+                  : skill.skillName;
+
+                return (
+                  <Text
+                    key={skill.id}
+                    style={{ fontSize: 9, marginBottom: 2, color: "#374151" }}
+                  >
+                    {hasCategory ? (
+                      <>
+                        <Text style={{ fontWeight: "bold", color: "#000" }}>
+                          {category}
+                        </Text>
+                        {items}
+                      </>
+                    ) : (
+                      `• ${skill.skillName}`
+                    )}
+                  </Text>
+                );
+              })}
             </View>
           </View>
         )}
