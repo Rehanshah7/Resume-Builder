@@ -46,23 +46,23 @@ body {
   .resume-sheet {
     max-width: 100% !important;
     width: 100% !important;
-    padding: 5.5mm 7mm !important;
+    padding: 4.5mm 6.5mm !important;
     margin: 0 !important;
-    font-size: 10pt !important;
-    line-height: 1.24 !important;
+    font-size: 9.2pt !important;
+    line-height: 1.18 !important;
   }
 
   .resume-sheet header {
-    margin-bottom: 6px !important;
+    margin-bottom: 4px !important;
   }
 
   .resume-sheet h1 {
-    font-size: 18px !important;
+    font-size: 16.5px !important;
   }
 
   .resume-sheet section {
     margin-top: 0 !important;
-    margin-bottom: 5px !important;
+    margin-bottom: 4px !important;
   }
 
   .resume-sheet section:last-child {
@@ -70,23 +70,23 @@ body {
   }
 
   .resume-sheet h2 {
-    font-size: 10.5pt !important;
-    margin-bottom: 2px !important;
+    font-size: 10pt !important;
+    margin-bottom: 1.5px !important;
   }
 
   .resume-sheet p,
   .resume-sheet li,
   .resume-sheet span,
   .resume-sheet a {
-    font-size: 9.8pt !important;
-    line-height: 1.22 !important;
+    font-size: 9.1pt !important;
+    line-height: 1.18 !important;
   }
 
   .resume-sheet .space-y-2 > * + * {
-    margin-top: 4px !important;
+    margin-top: 3px !important;
   }
 
   .resume-sheet .space-y-1 > * + * {
-    margin-top: 2px !important;
+    margin-top: 1.5px !important;
   }
 }

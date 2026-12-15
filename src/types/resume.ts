@@ -31,6 +31,7 @@ export type project = {
   id: string;
   title: string;
   companyProjectOrPersonal?: "Company Project" | "Personal Project";
+  duration?: string;
   startDate?: string;
   link?: string;
   liveUrl?: string;

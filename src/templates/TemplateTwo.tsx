@@ -7,6 +7,9 @@ const normalizeUrl = (url: string) =>
     ? url
     : `https://${url}`;
 
+const formatDisplayUrl = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
 export default function TemplateTwo({ data }: Props) {
   const {
     personalInfo,
@@ -22,74 +25,78 @@ export default function TemplateTwo({ data }: Props) {
     <div className="resume-sheet max-w-[850px] mx-auto bg-white px-6 py-5 border-l-[4px] border-black print:border-l-0 text-black text-[13px] leading-[1.35] font-sans">
       {/* Header */}
       <header className="mb-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h1 className="text-[22px] font-bold uppercase tracking-tight whitespace-nowrap">
-            {personalInfo.fullName}
-          </h1>
+        <div className="flex flex-col gap-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+            <h1 className="text-[22px] font-bold uppercase tracking-tight whitespace-nowrap">
+              {personalInfo.fullName}
+            </h1>
 
-          <div className="text-gray-700 font-normal text-right flex flex-wrap items-center justify-end gap-x-1.5">
-            {personalInfo.email && (
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="no-underline hover:text-black"
-              >
-                {personalInfo.email}
-              </a>
-            )}
-            {personalInfo.linkedin && (
-              <>
-                <span>•</span>
+            <div className="text-gray-700 font-normal text-[12px] flex flex-wrap items-center gap-x-1.5">
+              {personalInfo.email && (
                 <a
-                  href={normalizeUrl(personalInfo.linkedin)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${personalInfo.email}`}
                   className="no-underline hover:text-black"
                 >
-                  LinkedIn
+                  {personalInfo.email}
                 </a>
-              </>
+              )}
+              {personalInfo.phone && (
+                <>
+                  <span>•</span>
+                  <a
+                    href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
+                    className="no-underline hover:text-black"
+                  >
+                    {personalInfo.phone}
+                  </a>
+                </>
+              )}
+              {personalInfo.location && (
+                <>
+                  <span>•</span>
+                  <span>{personalInfo.location}</span>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="text-gray-700 font-normal text-[11.5px] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            {personalInfo.linkedin && (
+              <a
+                href={normalizeUrl(personalInfo.linkedin)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="no-underline hover:text-black break-all"
+              >
+                {formatDisplayUrl(personalInfo.linkedin)}
+              </a>
             )}
             {personalInfo.github && (
               <>
-                <span>•</span>
+                {personalInfo.linkedin && <span>•</span>}
                 <a
                   href={normalizeUrl(personalInfo.github)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="no-underline hover:text-black"
+                  className="no-underline hover:text-black break-all"
                 >
-                  GitHub
+                  {formatDisplayUrl(personalInfo.github)}
                 </a>
               </>
             )}
             {personalInfo.portfolio && (
               <>
-                <span>•</span>
+                {(personalInfo.linkedin || personalInfo.github) && (
+                  <span>•</span>
+                )}
                 <a
                   href={normalizeUrl(personalInfo.portfolio)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="no-underline hover:text-black"
+                  className="no-underline hover:text-black break-all"
                 >
-                  Portfolio
+                  {formatDisplayUrl(personalInfo.portfolio)}
                 </a>
-              </>
-            )}
-            {personalInfo.phone && (
-              <>
-                <span>•</span>
-                <a
-                  href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
-                  className="no-underline hover:text-black"
-                >
-                  {personalInfo.phone}
-                </a>
-              </>
-            )}
-            {personalInfo.location && (
-              <>
-                <span>•</span>
-                <span>{personalInfo.location}</span>
               </>
             )}
           </div>
@@ -152,11 +159,6 @@ export default function TemplateTwo({ data }: Props) {
                     <span className="font-bold break-words">
                       {proj.title}
                     </span>
-                    {proj.techStack && (
-                      <span className="text-gray-800 ml-1 text-[12px] italic break-words">
-                        ({proj.techStack})
-                      </span>
-                    )}
                     {(proj.liveUrl || proj.link) && (
                       <a
                         href={normalizeUrl((proj.liveUrl || proj.link)!)}
@@ -179,12 +181,18 @@ export default function TemplateTwo({ data }: Props) {
                     )}
                   </div>
 
-                  {proj.startDate && proj.endDate && (
+                  {(proj.duration || (proj.startDate && proj.endDate)) && (
                     <span className="text-right text-gray-600 whitespace-nowrap">
-                      {proj.startDate}–{proj.endDate}
+                      {proj.duration || `${proj.startDate}–${proj.endDate}`}
                     </span>
                   )}
                 </div>
+
+                {proj.techStack && (
+                  <p className="text-gray-800 text-[11.5px] italic break-words">
+                    Tech Stack: {proj.techStack}
+                  </p>
+                )}
 
                 {proj.description && (
                   <p className="text-gray-700 text-[12px] whitespace-pre-line break-words">

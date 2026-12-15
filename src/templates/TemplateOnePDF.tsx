@@ -25,22 +25,27 @@ const styles = StyleSheet.create({
     color: "#000",
   },
   header: {
-    marginBottom: 14,
+    marginBottom: 8,
+    flexDirection: "column",
+  },
+  headerTop: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "center",
+    alignItems: "baseline",
+    marginBottom: 2,
   },
   name: {
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: "bold",
-    marginBottom: 3,
-    flex: 1,
   },
   contact: {
-    fontSize: 9,
+    fontSize: 8.5,
     color: "#444",
     textAlign: "right",
-    flexShrink: 0,
+  },
+  linksRow: {
+    fontSize: 8.5,
+    color: "#444",
   },
   link: {
     color: "#444",
@@ -89,6 +94,9 @@ const normalizeUrl = (url: string) =>
     ? url
     : `https://${url}`;
 
+const formatDisplayUrl = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
 export function TemplateOnePDF({ data }: PDFTemplateProps) {
   const {
     personalInfo,
@@ -105,45 +113,12 @@ export function TemplateOnePDF({ data }: PDFTemplateProps) {
       <Page size="A4" style={styles.page}>
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.name}>{personalInfo.fullName}</Text>
-          <View style={styles.contact}>
-            <Text>
+          <View style={styles.headerTop}>
+            <Text style={styles.name}>{personalInfo.fullName}</Text>
+            <Text style={styles.contact}>
               <Link src={`mailto:${personalInfo.email}`} style={styles.link}>
                 {personalInfo.email}
               </Link>
-              {personalInfo.linkedin && (
-                <>
-                  {" • "}
-                  <Link
-                    src={normalizeUrl(personalInfo.linkedin)}
-                    style={styles.link}
-                  >
-                    LinkedIn
-                  </Link>
-                </>
-              )}
-              {personalInfo.github && (
-                <>
-                  {" • "}
-                  <Link
-                    src={normalizeUrl(personalInfo.github)}
-                    style={styles.link}
-                  >
-                    GitHub
-                  </Link>
-                </>
-              )}
-              {personalInfo.portfolio && (
-                <>
-                  {" • "}
-                  <Link
-                    src={normalizeUrl(personalInfo.portfolio)}
-                    style={styles.link}
-                  >
-                    Portfolio
-                  </Link>
-                </>
-              )}
               {personalInfo.phone && (
                 <>
                   {" • "}
@@ -158,6 +133,38 @@ export function TemplateOnePDF({ data }: PDFTemplateProps) {
               {personalInfo.location && ` • ${personalInfo.location}`}
             </Text>
           </View>
+          <Text style={styles.linksRow}>
+            {personalInfo.linkedin && (
+              <Link
+                src={normalizeUrl(personalInfo.linkedin)}
+                style={styles.link}
+              >
+                {formatDisplayUrl(personalInfo.linkedin)}
+              </Link>
+            )}
+            {personalInfo.github && (
+              <>
+                {personalInfo.linkedin && " • "}
+                <Link
+                  src={normalizeUrl(personalInfo.github)}
+                  style={styles.link}
+                >
+                  {formatDisplayUrl(personalInfo.github)}
+                </Link>
+              </>
+            )}
+            {personalInfo.portfolio && (
+              <>
+                {(personalInfo.linkedin || personalInfo.github) && " • "}
+                <Link
+                  src={normalizeUrl(personalInfo.portfolio)}
+                  style={styles.link}
+                >
+                  {formatDisplayUrl(personalInfo.portfolio)}
+                </Link>
+              </>
+            )}
+          </Text>
         </View>
 
         {/* Summary */}
@@ -201,16 +208,10 @@ export function TemplateOnePDF({ data }: PDFTemplateProps) {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Projects</Text>
             {projects.map((proj) => (
-              <View key={proj.id} style={{ marginBottom: 5 }}>
+              <View key={proj.id} style={{ marginBottom: 4 }}>
                 <View style={styles.row}>
                   <Text style={styles.rowText}>
                     <Text style={{ fontWeight: "bold" }}>{proj.title}</Text>
-                    {proj.techStack && (
-                      <Text style={{ fontStyle: "italic" }}>
-                        {" "}
-                        ({proj.techStack})
-                      </Text>
-                    )}
                     {(proj.liveUrl || proj.link) && (
                       <>
                         {" "}
@@ -234,12 +235,24 @@ export function TemplateOnePDF({ data }: PDFTemplateProps) {
                       </>
                     )}
                   </Text>
-                  {proj.startDate && proj.endDate && (
+                  {(proj.duration || (proj.startDate && proj.endDate)) && (
                     <Text style={styles.rowText}>
-                      {proj.startDate} – {proj.endDate}
+                      {proj.duration || `${proj.startDate} – ${proj.endDate}`}
                     </Text>
                   )}
                 </View>
+                {proj.techStack && (
+                  <Text
+                    style={{
+                      fontSize: 8.5,
+                      color: "#444",
+                      fontStyle: "italic",
+                      marginTop: 1,
+                    }}
+                  >
+                    Tech Stack: {proj.techStack}
+                  </Text>
+                )}
                 {proj.description && (
                   <Text style={styles.description}>{proj.description}</Text>
                 )}

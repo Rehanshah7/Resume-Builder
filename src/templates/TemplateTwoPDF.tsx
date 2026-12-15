@@ -28,10 +28,15 @@ const styles = StyleSheet.create({
   /* ================= HEADER ================= */
 
   header: {
-    marginBottom: 12,
+    marginBottom: 8,
+    flexDirection: "column",
+  },
+
+  headerTop: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "flex-start",
+    alignItems: "baseline",
+    marginBottom: 2,
   },
 
   name: {
@@ -43,6 +48,11 @@ const styles = StyleSheet.create({
     fontSize: 8,
     color: "#4B5563",
     textAlign: "right",
+  },
+
+  linksRow: {
+    fontSize: 8,
+    color: "#4B5563",
   },
 
   link: {
@@ -136,6 +146,9 @@ const normalizeUrl = (url: string) =>
     ? url
     : `https://${url}`;
 
+const formatDisplayUrl = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
 export function TemplateTwoPDF({ data }: PDFTemplateProps) {
   const {
     personalInfo,
@@ -152,49 +165,13 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
       <Page size="A4" style={styles.page}>
         {/* ================= HEADER ================= */}
         <View style={styles.header}>
-          <Text style={styles.name}>{personalInfo.fullName}</Text>
+          <View style={styles.headerTop}>
+            <Text style={styles.name}>{personalInfo.fullName}</Text>
 
-          <View style={styles.contact}>
-            <Text>
+            <Text style={styles.contact}>
               <Link src={`mailto:${personalInfo.email}`} style={styles.link}>
                 {personalInfo.email}
               </Link>
-
-              {personalInfo.linkedin && (
-                <>
-                  {" • "}
-                  <Link
-                    src={normalizeUrl(personalInfo.linkedin)}
-                    style={styles.link}
-                  >
-                    LinkedIn
-                  </Link>
-                </>
-              )}
-
-              {personalInfo.github && (
-                <>
-                  {" • "}
-                  <Link
-                    src={normalizeUrl(personalInfo.github)}
-                    style={styles.link}
-                  >
-                    GitHub
-                  </Link>
-                </>
-              )}
-
-              {personalInfo.portfolio && (
-                <>
-                  {" • "}
-                  <Link
-                    src={normalizeUrl(personalInfo.portfolio)}
-                    style={styles.link}
-                  >
-                    Portfolio
-                  </Link>
-                </>
-              )}
 
               {personalInfo.phone && (
                 <>
@@ -211,6 +188,41 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
               {personalInfo.location && ` • ${personalInfo.location}`}
             </Text>
           </View>
+
+          <Text style={styles.linksRow}>
+            {personalInfo.linkedin && (
+              <Link
+                src={normalizeUrl(personalInfo.linkedin)}
+                style={styles.link}
+              >
+                {formatDisplayUrl(personalInfo.linkedin)}
+              </Link>
+            )}
+
+            {personalInfo.github && (
+              <>
+                {personalInfo.linkedin && " • "}
+                <Link
+                  src={normalizeUrl(personalInfo.github)}
+                  style={styles.link}
+                >
+                  {formatDisplayUrl(personalInfo.github)}
+                </Link>
+              </>
+            )}
+
+            {personalInfo.portfolio && (
+              <>
+                {(personalInfo.linkedin || personalInfo.github) && " • "}
+                <Link
+                  src={normalizeUrl(personalInfo.portfolio)}
+                  style={styles.link}
+                >
+                  {formatDisplayUrl(personalInfo.portfolio)}
+                </Link>
+              </>
+            )}
+          </Text>
         </View>
 
         {/* ================= SUMMARY ================= */}
@@ -257,11 +269,10 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
             <SectionTitle title="Projects" />
 
             {projects.map((proj) => (
-              <View key={proj.id} style={{ marginBottom: 6 }}>
+              <View key={proj.id} style={{ marginBottom: 4 }}>
                 <View style={styles.row}>
                   <Text>
                     <Text style={styles.jobTitle}>{proj.title}</Text>
-                    {proj.techStack && ` (${proj.techStack})`}
                     {(proj.liveUrl || proj.link) && (
                       <>
                         {" "}
@@ -286,12 +297,25 @@ export function TemplateTwoPDF({ data }: PDFTemplateProps) {
                     )}
                   </Text>
 
-                  {proj.startDate && proj.endDate && (
+                  {(proj.duration || (proj.startDate && proj.endDate)) && (
                     <Text style={styles.dateText}>
-                      {proj.startDate} – {proj.endDate}
+                      {proj.duration || `${proj.startDate} – ${proj.endDate}`}
                     </Text>
                   )}
                 </View>
+
+                {proj.techStack && (
+                  <Text
+                    style={{
+                      fontSize: 8.5,
+                      color: "#4B5563",
+                      fontStyle: "italic",
+                      marginTop: 1,
+                    }}
+                  >
+                    Tech Stack: {proj.techStack}
+                  </Text>
+                )}
 
                 {proj.description && (
                   <Text style={styles.description}>{proj.description}</Text>
