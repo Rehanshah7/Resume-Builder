@@ -8,7 +8,7 @@ export const defaultResumeData: ResumeData = {
     location: "Ahmedabad, Gujarat - 380061",
     linkedin: "https://www.linkedin.com/in/rehan-shah-2a5523282",
     github: "https://github.com/Rehanshah7",
-    portfolio: "https://rehans-portfolio-software-engineer.vercel.app/",
+    portfolio: "https://rehans-portfolio-sde.vercel.app/",
     summary:
       "Full Stack Software Engineer with 2+ years of experience shipping 7+ production web and mobile apps with TypeScript, Node.js, NestJS, Next.js, and React Native. Strong in REST API design, RBAC/OAuth 2.0 security, offline-first mobile architecture, and Python/FastAPI services for AI/ML workloads.",
   },
