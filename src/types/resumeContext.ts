@@ -134,6 +134,25 @@ export const defaultResumeData: ResumeData = {
   achievements: [],
 };
 
+export const emptyResumeData: ResumeData = {
+  personalInfo: {
+    fullName: "",
+    email: "",
+    phone: "",
+    location: "",
+    linkedin: "",
+    github: "",
+    portfolio: "",
+    summary: "",
+  },
+  educations: [],
+  experiences: [],
+  projects: [],
+  skills: [],
+  certificates: [],
+  achievements: [],
+};
+
 export type ResumeContextType = {
   resumeData: ResumeData;
   setResumeData: React.Dispatch<React.SetStateAction<ResumeData>>;
